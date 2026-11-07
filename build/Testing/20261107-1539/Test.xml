@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Site BuildName="Darwin-clang++"
+	BuildStamp="20261107-1539-Experimental"
+	Name="Mac.lan"
+	Generator="ctest-4.4.4"
+	CompilerName="/usr/bin/clang++"
+	CompilerVersion="21.0.0.21000334"
+	OSName="macOS"
+	Hostname="Mac.lan"
+	OSRelease="26.6.2"
+	OSVersion="25G83"
+	OSPlatform="arm64"
+	Is64Bits="1"
+	VendorString="Apple"
+	VendorID="Apple"
+	FamilyID="0"
+	ModelID="0"
+	ModelName="Apple M5"
+	ProcessorCacheSize="131072"
+	NumberOfLogicalCPU="10"
+	NumberOfPhysicalCPU="10"
+	TotalVirtualMemory="1024"
+	TotalPhysicalMemory="24576"
+	LogicalProcessorsPerPhysical="10"
+	ProcessorClockFrequency="0.000000"
+	>
+	<Testing>
+		<StartDateTime>Nov 07 09:24 MST</StartDateTime>
+		<StartTestTime>1794068655</StartTestTime>
+		<TestList/>
+		<EndDateTime>Nov 07 09:24 MST</EndDateTime>
+		<EndTestTime>1794068655</EndTestTime>
+		<ElapsedMinutes>0</ElapsedMinutes>
+	</Testing>
+</Site>

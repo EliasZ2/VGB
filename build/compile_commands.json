@@ -22,5 +22,35 @@
   "command": "/usr/bin/clang++  -I/Users/eliaszayat/Documents/AppDev/VGB/CPU -g -arch arm64 -o CMakeFiles/VGB.dir/main.cpp.o -c /Users/eliaszayat/Documents/AppDev/VGB/main.cpp",
   "file": "/Users/eliaszayat/Documents/AppDev/VGB/main.cpp",
   "output": "CMakeFiles/VGB.dir/main.cpp.o"
+},
+{
+  "directory": "/Users/eliaszayat/Documents/AppDev/VGB/build/tests",
+  "command": "/usr/bin/clang++  -I/Users/eliaszayat/Documents/AppDev/VGB/CPU -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest -g -std=gnu++17 -arch arm64 -o CMakeFiles/tests.dir/test.cpp.o -c /Users/eliaszayat/Documents/AppDev/VGB/tests/test.cpp",
+  "file": "/Users/eliaszayat/Documents/AppDev/VGB/tests/test.cpp",
+  "output": "tests/CMakeFiles/tests.dir/test.cpp.o"
+},
+{
+  "directory": "/Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googlemock",
+  "command": "/usr/bin/clang++  -I/Users/eliaszayat/Documents/AppDev/VGB/googletest/googlemock/include -I/Users/eliaszayat/Documents/AppDev/VGB/googletest/googlemock -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest -g -std=c++17 -arch arm64  -DGTEST_HAS_PTHREAD=1   -o CMakeFiles/gmock.dir/src/gmock-all.cc.o -c /Users/eliaszayat/Documents/AppDev/VGB/googletest/googlemock/src/gmock-all.cc",
+  "file": "/Users/eliaszayat/Documents/AppDev/VGB/googletest/googlemock/src/gmock-all.cc",
+  "output": "googletest/googlemock/CMakeFiles/gmock.dir/src/gmock-all.cc.o"
+},
+{
+  "directory": "/Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googlemock",
+  "command": "/usr/bin/clang++  -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googlemock/include -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googlemock -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest -g -std=c++17 -arch arm64  -DGTEST_HAS_PTHREAD=1   -o CMakeFiles/gmock_main.dir/src/gmock_main.cc.o -c /Users/eliaszayat/Documents/AppDev/VGB/googletest/googlemock/src/gmock_main.cc",
+  "file": "/Users/eliaszayat/Documents/AppDev/VGB/googletest/googlemock/src/gmock_main.cc",
+  "output": "googletest/googlemock/CMakeFiles/gmock_main.dir/src/gmock_main.cc.o"
+},
+{
+  "directory": "/Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googletest",
+  "command": "/usr/bin/clang++  -I/Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include -I/Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest -g -std=c++17 -arch arm64  -DGTEST_HAS_PTHREAD=1   -o CMakeFiles/gtest.dir/src/gtest-all.cc.o -c /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/src/gtest-all.cc",
+  "file": "/Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/src/gtest-all.cc",
+  "output": "googletest/googletest/CMakeFiles/gtest.dir/src/gtest-all.cc.o"
+},
+{
+  "directory": "/Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googletest",
+  "command": "/usr/bin/clang++  -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include -isystem /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest -g -std=c++17 -arch arm64  -DGTEST_HAS_PTHREAD=1   -o CMakeFiles/gtest_main.dir/src/gtest_main.cc.o -c /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/src/gtest_main.cc",
+  "file": "/Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/src/gtest_main.cc",
+  "output": "googletest/googletest/CMakeFiles/gtest_main.dir/src/gtest_main.cc.o"
 }
 ]

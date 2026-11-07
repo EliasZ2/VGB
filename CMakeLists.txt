@@ -31,3 +31,6 @@ target_link_libraries(VGB
     PRIVATE
         MyLibrary
 )
+
+add_subdirectory(tests)
+add_subdirectory(googletest)
