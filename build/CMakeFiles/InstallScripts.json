@@ -5,7 +5,8 @@
 		"/Users/eliaszayat/Documents/AppDev/VGB/build/tests/cmake_install.cmake",
 		"/Users/eliaszayat/Documents/AppDev/VGB/build/googletest/cmake_install.cmake",
 		"/Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googlemock/cmake_install.cmake",
-		"/Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googletest/cmake_install.cmake"
+		"/Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googletest/cmake_install.cmake",
+		"/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/cmake_install.cmake"
 	],
 	"Parallel" : false
 }

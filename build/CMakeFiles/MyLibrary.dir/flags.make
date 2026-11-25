@@ -4,7 +4,7 @@
 # compile CXX with /usr/bin/clang++
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/Users/eliaszayat/Documents/AppDev/VGB/CPU
+CXX_INCLUDES = -I/Users/eliaszayat/Documents/AppDev/VGB/CPU -I/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/include-revision -I/Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/include
 
 CXX_FLAGSarm64 = -g -arch arm64
 

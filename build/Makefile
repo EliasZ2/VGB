@@ -165,6 +165,7 @@ preinstall/fast:
 
 # clear depends
 depend:
+	$(CMAKE_COMMAND) -P /Users/eliaszayat/Documents/AppDev/VGB/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
@@ -259,6 +260,45 @@ gtest_main/fast:
 	$(MAKE) $(MAKESILENT) -f googletest/googletest/CMakeFiles/gtest_main.dir/build.make googletest/googletest/CMakeFiles/gtest_main.dir/build
 .PHONY : gtest_main/fast
 
+#=============================================================================
+# Target rules for targets named SDL3-shared
+
+# Build rule for target.
+SDL3-shared: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SDL3-shared
+.PHONY : SDL3-shared
+
+# fast build rule for target.
+SDL3-shared/fast:
+	$(MAKE) $(MAKESILENT) -f vendored/SDL/CMakeFiles/SDL3-shared.dir/build.make vendored/SDL/CMakeFiles/SDL3-shared.dir/build
+.PHONY : SDL3-shared/fast
+
+#=============================================================================
+# Target rules for targets named SDL3_test
+
+# Build rule for target.
+SDL3_test: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SDL3_test
+.PHONY : SDL3_test
+
+# fast build rule for target.
+SDL3_test/fast:
+	$(MAKE) $(MAKESILENT) -f vendored/SDL/CMakeFiles/SDL3_test.dir/build.make vendored/SDL/CMakeFiles/SDL3_test.dir/build
+.PHONY : SDL3_test/fast
+
+#=============================================================================
+# Target rules for targets named SDL_uclibc
+
+# Build rule for target.
+SDL_uclibc: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 SDL_uclibc
+.PHONY : SDL_uclibc
+
+# fast build rule for target.
+SDL_uclibc/fast:
+	$(MAKE) $(MAKESILENT) -f vendored/SDL/CMakeFiles/SDL_uclibc.dir/build.make vendored/SDL/CMakeFiles/SDL_uclibc.dir/build
+.PHONY : SDL_uclibc/fast
+
 CPU/CPU.o: CPU/CPU.cpp.o
 .PHONY : CPU/CPU.o
 
@@ -306,6 +346,30 @@ CPU/Definitions.s: CPU/Definitions.cpp.s
 CPU/Definitions.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyLibrary.dir/build.make CMakeFiles/MyLibrary.dir/CPU/Definitions.cpp.s
 .PHONY : CPU/Definitions.cpp.s
+
+CPU/Display.o: CPU/Display.cpp.o
+.PHONY : CPU/Display.o
+
+# target to build an object file
+CPU/Display.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyLibrary.dir/build.make CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o
+.PHONY : CPU/Display.cpp.o
+
+CPU/Display.i: CPU/Display.cpp.i
+.PHONY : CPU/Display.i
+
+# target to preprocess a source file
+CPU/Display.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyLibrary.dir/build.make CMakeFiles/MyLibrary.dir/CPU/Display.cpp.i
+.PHONY : CPU/Display.cpp.i
+
+CPU/Display.s: CPU/Display.cpp.s
+.PHONY : CPU/Display.s
+
+# target to generate assembly for a file
+CPU/Display.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyLibrary.dir/build.make CMakeFiles/MyLibrary.dir/CPU/Display.cpp.s
+.PHONY : CPU/Display.cpp.s
 
 CPU/Memory.o: CPU/Memory.cpp.o
 .PHONY : CPU/Memory.o
@@ -369,6 +433,9 @@ help:
 	@echo "... list_install_components"
 	@echo "... rebuild_cache"
 	@echo "... MyLibrary"
+	@echo "... SDL3-shared"
+	@echo "... SDL3_test"
+	@echo "... SDL_uclibc"
 	@echo "... VGB"
 	@echo "... gmock"
 	@echo "... gmock_main"
@@ -381,6 +448,9 @@ help:
 	@echo "... CPU/Definitions.o"
 	@echo "... CPU/Definitions.i"
 	@echo "... CPU/Definitions.s"
+	@echo "... CPU/Display.o"
+	@echo "... CPU/Display.i"
+	@echo "... CPU/Display.s"
 	@echo "... CPU/Memory.o"
 	@echo "... CPU/Memory.i"
 	@echo "... CPU/Memory.s"
@@ -398,6 +468,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
+	$(CMAKE_COMMAND) -P /Users/eliaszayat/Documents/AppDev/VGB/build/CMakeFiles/VerifyGlobs.cmake
 	$(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

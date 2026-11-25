@@ -114,11 +114,26 @@ CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.s"
 	/usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.cpp -o CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.s
 
+CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o: CMakeFiles/MyLibrary.dir/flags.make
+CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o: /Users/eliaszayat/Documents/AppDev/VGB/CPU/Display.cpp
+CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o: CMakeFiles/MyLibrary.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/eliaszayat/Documents/AppDev/VGB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o"
+	/usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o -MF CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o.d -o CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o -c /Users/eliaszayat/Documents/AppDev/VGB/CPU/Display.cpp
+
+CMakeFiles/MyLibrary.dir/CPU/Display.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/MyLibrary.dir/CPU/Display.cpp.i"
+	/usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/eliaszayat/Documents/AppDev/VGB/CPU/Display.cpp > CMakeFiles/MyLibrary.dir/CPU/Display.cpp.i
+
+CMakeFiles/MyLibrary.dir/CPU/Display.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/MyLibrary.dir/CPU/Display.cpp.s"
+	/usr/bin/clang++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/eliaszayat/Documents/AppDev/VGB/CPU/Display.cpp -o CMakeFiles/MyLibrary.dir/CPU/Display.cpp.s
+
 # Object files for target MyLibrary
 MyLibrary_OBJECTS = \
 "CMakeFiles/MyLibrary.dir/CPU/CPU.cpp.o" \
 "CMakeFiles/MyLibrary.dir/CPU/Definitions.cpp.o" \
-"CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.o"
+"CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.o" \
+"CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o"
 
 # External object files for target MyLibrary
 MyLibrary_EXTERNAL_OBJECTS =
@@ -126,9 +141,11 @@ MyLibrary_EXTERNAL_OBJECTS =
 libMyLibrary.a: CMakeFiles/MyLibrary.dir/CPU/CPU.cpp.o
 libMyLibrary.a: CMakeFiles/MyLibrary.dir/CPU/Definitions.cpp.o
 libMyLibrary.a: CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.o
+libMyLibrary.a: CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o
 libMyLibrary.a: CMakeFiles/MyLibrary.dir/build.make
+libMyLibrary.a: /Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/src/dynapi/SDL_dynapi.sym
 libMyLibrary.a: CMakeFiles/MyLibrary.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/eliaszayat/Documents/AppDev/VGB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX static library libMyLibrary.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/eliaszayat/Documents/AppDev/VGB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX static library libMyLibrary.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/MyLibrary.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/MyLibrary.dir/link.txt --verbose=$(VERBOSE)
 

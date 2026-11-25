@@ -165,6 +165,7 @@ preinstall/fast:
 
 # clear depends
 depend:
+	cd /Users/eliaszayat/Documents/AppDev/VGB/build && $(CMAKE_COMMAND) -P /Users/eliaszayat/Documents/AppDev/VGB/build/CMakeFiles/VerifyGlobs.cmake
 	cd /Users/eliaszayat/Documents/AppDev/VGB/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 1
 .PHONY : depend
 
@@ -276,6 +277,7 @@ help:
 # No rule that depends on this can have commands that come from listfiles
 # because they might be regenerated.
 cmake_check_build_system:
+	cd /Users/eliaszayat/Documents/AppDev/VGB/build && $(CMAKE_COMMAND) -P /Users/eliaszayat/Documents/AppDev/VGB/build/CMakeFiles/VerifyGlobs.cmake
 	cd /Users/eliaszayat/Documents/AppDev/VGB/build && $(CMAKE_COMMAND) -S$(CMAKE_SOURCE_DIR) -B$(CMAKE_BINARY_DIR) --check-build-system CMakeFiles/Makefile.cmake 0
 .PHONY : cmake_check_build_system
 

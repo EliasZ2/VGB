@@ -96,6 +96,8 @@ VGB_EXTERNAL_OBJECTS =
 VGB: CMakeFiles/VGB.dir/main.cpp.o
 VGB: CMakeFiles/VGB.dir/build.make
 VGB: libMyLibrary.a
+VGB: vendored/SDL/libSDL3.0.dylib
+VGB: /Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/src/dynapi/SDL_dynapi.sym
 VGB: CMakeFiles/VGB.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/eliaszayat/Documents/AppDev/VGB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable VGB"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/VGB.dir/link.txt --verbose=$(VERBOSE)

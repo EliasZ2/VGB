@@ -10,6 +10,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/eliaszayat/Documents/AppDev/VGB/CPU/CPU.cpp" "CMakeFiles/MyLibrary.dir/CPU/CPU.cpp.o" "gcc" "CMakeFiles/MyLibrary.dir/CPU/CPU.cpp.o.d"
   "/Users/eliaszayat/Documents/AppDev/VGB/CPU/Definitions.cpp" "CMakeFiles/MyLibrary.dir/CPU/Definitions.cpp.o" "gcc" "CMakeFiles/MyLibrary.dir/CPU/Definitions.cpp.o.d"
+  "/Users/eliaszayat/Documents/AppDev/VGB/CPU/Display.cpp" "CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o" "gcc" "CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o.d"
   "/Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.cpp" "CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.o" "gcc" "CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.o.d"
   )
 

@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/MyLibrary.dir/CPU/CPU.cpp.o.d"
   "CMakeFiles/MyLibrary.dir/CPU/Definitions.cpp.o"
   "CMakeFiles/MyLibrary.dir/CPU/Definitions.cpp.o.d"
+  "CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o"
+  "CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o.d"
   "CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.o"
   "CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.o.d"
   "libMyLibrary.a"

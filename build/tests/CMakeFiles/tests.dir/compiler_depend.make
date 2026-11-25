@@ -891,8 +891,13 @@ tests/CMakeFiles/tests.dir/test.cpp.o: /Users/eliaszayat/Documents/AppDev/VGB/te
   /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/internal/gtest-port-arch.h \
   /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/internal/gtest-port.h \
   /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/internal/gtest-string.h \
-  /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/internal/gtest-type-util.h
+  /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/internal/gtest-type-util.h \
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/CPU.h \
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/Definitions.h \
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h
 
+
+/Users/eliaszayat/Documents/AppDev/VGB/CPU/Definitions.h:
 
 /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/internal/gtest-type-util.h:
 
@@ -1033,6 +1038,8 @@ tests/CMakeFiles/tests.dir/test.cpp.o: /Users/eliaszayat/Documents/AppDev/VGB/te
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_nlink_t.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_mach_port_t.h:
+
+/Users/eliaszayat/Documents/AppDev/VGB/CPU/CPU.h:
 
 /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/gtest-printers.h:
 
@@ -2239,6 +2246,8 @@ tests/CMakeFiles/tests.dir/test.cpp.o: /Users/eliaszayat/Documents/AppDev/VGB/te
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/search_n.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__memory/addressof.h:
+
+/Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/gethostuuid.h:
 

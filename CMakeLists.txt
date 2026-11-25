@@ -13,6 +13,7 @@ add_library(MyLibrary
     CPU/CPU.cpp
     CPU/Definitions.cpp
     CPU/Memory.cpp
+    CPU/Display.cpp
 )
 
 target_sources(MyLibrary
@@ -25,6 +26,12 @@ target_sources(MyLibrary
       CPU/Definitions.h
       CPU/Memory.h
       CPU/CPU.h
+      CPU/Display.h
+)
+
+target_link_libraries(MyLibrary
+    PRIVATE
+        SDL3::SDL3
 )
 
 target_link_libraries(VGB
@@ -33,4 +40,5 @@ target_link_libraries(VGB
 )
 
 add_subdirectory(tests)
-add_subdirectory(googletest)
+add_subdirectory(googletest EXCLUDE_FROM_ALL)
+add_subdirectory(vendored/SDL EXCLUDE_FROM_ALL)

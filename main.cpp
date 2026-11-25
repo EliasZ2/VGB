@@ -1,5 +1,6 @@
 #include <iostream>
 #include "CPU/CPU.h"
+#include "CPU/Display.h"
 
 using namespace std;
 using namespace Definitions;
@@ -15,5 +16,8 @@ int main() {
     cpu.memory.cartridge[0x0100] = 0x0E;
     cpu.memory.cartridge[0x0101] = 0x42;
     cpu.readOpcode();
+
+    start();
+
     return 0;
 }

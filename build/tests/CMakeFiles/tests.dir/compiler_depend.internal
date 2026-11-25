@@ -893,4 +893,7 @@ tests/CMakeFiles/tests.dir/test.cpp.o
  /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/internal/gtest-port.h
  /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/internal/gtest-string.h
  /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/internal/gtest-type-util.h
+ /Users/eliaszayat/Documents/AppDev/VGB/CPU/CPU.h
+ /Users/eliaszayat/Documents/AppDev/VGB/CPU/Definitions.h
+ /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h
 

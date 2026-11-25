@@ -97,7 +97,9 @@ tests/tests: tests/CMakeFiles/tests.dir/test.cpp.o
 tests/tests: tests/CMakeFiles/tests.dir/build.make
 tests/tests: libMyLibrary.a
 tests/tests: lib/libgtest_main.a
+tests/tests: vendored/SDL/libSDL3.0.dylib
 tests/tests: lib/libgtest.a
+tests/tests: /Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/src/dynapi/SDL_dynapi.sym
 tests/tests: tests/CMakeFiles/tests.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/eliaszayat/Documents/AppDev/VGB/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable tests"
 	cd /Users/eliaszayat/Documents/AppDev/VGB/build/tests && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tests.dir/link.txt --verbose=$(VERBOSE)

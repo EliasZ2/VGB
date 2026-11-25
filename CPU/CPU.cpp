@@ -7,6 +7,10 @@ CPU::CPU(){
         opcodes[i] = &CPU::LDrn8b;
     }
 
+    for(int i = 0x01; i <= 0x31; i += 0x10){
+        opcodes[i] = &CPU::LDrrnn;
+    }
+
 }
 
 void CPU::readOpcode(){
@@ -33,10 +37,18 @@ void CPU::LDrn8b(){
 
 // Load 16 bit combined register rr with 16 bit val nn
 void CPU::LDrrnn(){
-    uint8_t highReg = (registers.reg_pc >> 5)&(0x01);
-    uint8_t lowReg = (registers.reg_pc >> 4)&(0x01);
-    uint16_t val = memory.readByte(++registers.reg_pc);
-    registers.loadRegister_16b(highReg, lowReg, val);
-    registers.reg_pc++;
+    uint8_t opcode = memory.readByte(registers.reg_pc);
+
+    uint8_t index = (opcode >> 4) & 0x03;
+
+    uint16_t val = memory.readByte(++registers.reg_pc) | (memory.readByte(++registers.reg_pc) << 8);
+
+    if (index <= 2){
+        registers.loadRegister_16b(index * 2, index * 2 + 1, val);
+    } 
+    else if (index == 3){
+        registers.reg_sp = val;
+    }
+
     registers.reg_pc++;
 }

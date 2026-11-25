@@ -35,3 +35,12 @@
 /Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googletest/CMakeFiles/install.dir
 /Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googletest/CMakeFiles/install/local.dir
 /Users/eliaszayat/Documents/AppDev/VGB/build/googletest/googletest/CMakeFiles/install/strip.dir
+/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/CMakeFiles/SDL3-shared.dir
+/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/CMakeFiles/SDL3_test.dir
+/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/CMakeFiles/SDL_uclibc.dir
+/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/CMakeFiles/edit_cache.dir
+/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/CMakeFiles/rebuild_cache.dir
+/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/CMakeFiles/list_install_components.dir
+/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/CMakeFiles/install.dir
+/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/CMakeFiles/install/local.dir
+/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/CMakeFiles/install/strip.dir
