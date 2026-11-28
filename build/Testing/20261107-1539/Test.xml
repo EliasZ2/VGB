@@ -6,7 +6,7 @@
 	CompilerName="/usr/bin/clang++"
 	CompilerVersion="21.0.0.21000334"
 	OSName="macOS"
-	Hostname="Eliass-MacBook-Pro.local"
+	Hostname="Mac.lan"
 	OSRelease="26.6.2"
 	OSVersion="25G83"
 	OSPlatform="arm64"
@@ -25,11 +25,11 @@
 	ProcessorClockFrequency="0.000000"
 	>
 	<Testing>
-		<StartDateTime>Nov 25 12:57 MST</StartDateTime>
-		<StartTestTime>1795636661</StartTestTime>
+		<StartDateTime>Nov 27 17:30 MST</StartDateTime>
+		<StartTestTime>1795825825</StartTestTime>
 		<TestList/>
-		<EndDateTime>Nov 25 12:57 MST</EndDateTime>
-		<EndTestTime>1795636661</EndTestTime>
+		<EndDateTime>Nov 27 17:30 MST</EndDateTime>
+		<EndTestTime>1795825825</EndTestTime>
 		<ElapsedMinutes>0</ElapsedMinutes>
 	</Testing>
 </Site>

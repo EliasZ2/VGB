@@ -12,8 +12,8 @@ SDL_Window* gSDLWindow;
 SDL_Renderer* gSDLRenderer;
 SDL_Texture* gSDLTexture;
 static int gDone;
-const int WINDOW_WIDTH = 1920 / 2;
-const int WINDOW_HEIGHT = 1080 / 2;
+const int WINDOW_WIDTH = 144;
+const int WINDOW_HEIGHT = 160;
 
 bool update()
 {
@@ -44,15 +44,23 @@ bool update()
   return true;
 }
 
-void render(Uint64 aTicks)
+void putpixel(int x, int y, int color)
 {
-  for (int i = 0, c = 0; i < WINDOW_HEIGHT; i++)
+  if (x < 0 ||
+      y < 0 ||
+      x >= WINDOW_WIDTH ||
+      y >= WINDOW_HEIGHT)
   {
-    for (int j = 0; j < WINDOW_WIDTH; j++, c++)
-    {
-      gFrameBuffer[c] = (int)(i * i + j * j + aTicks) | 0xff000000;
-    }
+      return;
   }
+  gFrameBuffer[y * WINDOW_WIDTH + x] = color;
+}
+
+void render()
+{
+  for (int i = 0; i < 100; i++)
+    for (int j = 0; j < 100; j++)
+      putpixel(j, i, 0xffff0000);
 }
 
 void loop()
@@ -66,7 +74,7 @@ void loop()
   }
   else
   {
-    render(SDL_GetTicks());
+    render();
   }
 }
 
