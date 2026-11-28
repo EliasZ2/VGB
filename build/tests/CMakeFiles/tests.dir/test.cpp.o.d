@@ -891,5 +891,5 @@ tests/CMakeFiles/tests.dir/test.cpp.o: \
   /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/gtest_pred_impl.h \
   /Users/eliaszayat/Documents/AppDev/VGB/googletest/googletest/include/gtest/gtest_prod.h \
   /Users/eliaszayat/Documents/AppDev/VGB/tests/../CPU/CPU.h \
-  /Users/eliaszayat/Documents/AppDev/VGB/tests/../CPU/Definitions.h \
-  /Users/eliaszayat/Documents/AppDev/VGB/tests/../CPU/Memory.h
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/Definitions.h \
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h

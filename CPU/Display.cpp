@@ -12,8 +12,12 @@ SDL_Window* gSDLWindow;
 SDL_Renderer* gSDLRenderer;
 SDL_Texture* gSDLTexture;
 static int gDone;
-const int WINDOW_WIDTH = 144;
-const int WINDOW_HEIGHT = 160;
+const int background_width = 256;
+const int background_height = 256;
+const int window_width = 256;
+const int window_height = 256;
+const int viewport_width = 160;
+const int viewport_height = 144;
 
 bool update()
 {
@@ -34,8 +38,8 @@ bool update()
   int pitch;
   
   SDL_LockTexture(gSDLTexture, NULL, (void**)&pix, &pitch);
-  for (int i = 0, sp = 0, dp = 0; i < WINDOW_HEIGHT; i++, dp += WINDOW_WIDTH, sp += pitch)
-    memcpy(pix + sp, gFrameBuffer + dp, WINDOW_WIDTH * 4);
+  for (int i = 0, sp = 0, dp = 0; i < viewport_height; i++, dp += viewport_width, sp += pitch)
+    memcpy(pix + sp, gFrameBuffer + dp, viewport_width * 4);
 
   SDL_UnlockTexture(gSDLTexture);  
   SDL_RenderTexture(gSDLRenderer, gSDLTexture, NULL, NULL);
@@ -48,12 +52,12 @@ void putpixel(int x, int y, int color)
 {
   if (x < 0 ||
       y < 0 ||
-      x >= WINDOW_WIDTH ||
-      y >= WINDOW_HEIGHT)
+      x >= viewport_width ||
+      y >= viewport_height)
   {
       return;
   }
-  gFrameBuffer[y * WINDOW_WIDTH + x] = color;
+  gFrameBuffer[y * viewport_width + x] = color;
 }
 
 void render()
@@ -85,10 +89,10 @@ int start()
     return -1;
   }
 
-  gFrameBuffer = new int[WINDOW_WIDTH * WINDOW_HEIGHT];
-  gSDLWindow = SDL_CreateWindow("SDL3 window", WINDOW_WIDTH, WINDOW_HEIGHT, 0);
+  gFrameBuffer = new int[viewport_width * viewport_height];
+  gSDLWindow = SDL_CreateWindow("SDL3 window", viewport_width, viewport_height, 0);
   gSDLRenderer = SDL_CreateRenderer(gSDLWindow, NULL);
-  gSDLTexture = SDL_CreateTexture(gSDLRenderer, SDL_PIXELFORMAT_ABGR8888, SDL_TEXTUREACCESS_STREAMING, WINDOW_WIDTH, WINDOW_HEIGHT);
+  gSDLTexture = SDL_CreateTexture(gSDLRenderer, SDL_PIXELFORMAT_ABGR8888, SDL_TEXTUREACCESS_STREAMING, viewport_width, viewport_height);
 
   if (!gFrameBuffer || !gSDLWindow || !gSDLRenderer || !gSDLTexture)
     return -1;

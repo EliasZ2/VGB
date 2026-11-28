@@ -2,7 +2,7 @@
 #include <iostream>
 #include "CPU.h"
 
-CPU::CPU(){
+CPU::CPU() : ppu(memory){
     for (int i = 0x06; i <= 0x3E; i += 0x08) {
         opcodes[i] = &CPU::LDrn8b;
     }
@@ -10,7 +10,6 @@ CPU::CPU(){
     for(int i = 0x01; i <= 0x31; i += 0x10){
         opcodes[i] = &CPU::LDrrnn;
     }
-
 }
 
 void CPU::readOpcode(){
