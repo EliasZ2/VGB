@@ -1,9 +1,17 @@
 #include <cstdint>
+#include <vector>
 #include "Memory.h"
 
 class PPU {
     private:
     MemMap& memory;
+
+    enum PixelColor{
+        white,
+        dark_gray,
+        light_gray
+    };
+
     struct Sprite{
         uint8_t y_pos = 0;
         uint8_t x_pos = 0;
@@ -19,15 +27,22 @@ class PPU {
     // determines scanline the ppu is currently processing
     uint8_t LY = 0;
     // pixel FIFO - background and sprite fifos
-    uint8_t bg_fifo = 0;
-    uint8_t spr_fifo = 0;
+    std::vector<uint8_t> bg_fifo[8]{};
+    std::vector<uint8_t> spr_fifo[8]{};
 
     // hardware limit -- max 10 sprites per scanline
     Sprite oam_buf[10];
     int sprite_count = 0;
+    // internal fetcher count
+    int current_tile_count = 0;
 
     void pixel_scan();
     void begin_draw();
     bool pixel_mode();
+    bool bg_tilemap_select();
+    bool window_tilemap_select();
+    bool tile_data_select();
+    void bg_pixel_fetch();
+    int return_color(PixelColor color);
 
 };
