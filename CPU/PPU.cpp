@@ -51,9 +51,11 @@ int PPU::return_color(PixelColor color){
     case white:
         return 0xFFFFFFFF;
     case dark_gray:
-        return 0x49494949;
+        return 0xFF494949;
     case light_gray:
-        return 0xC3C3C3C3;    
+        return 0xFFC3C3C3;    
+    case black:
+        return 0xFF000000;
     default:
         return 0x00FFFFFF;
     }
@@ -101,14 +103,14 @@ void PPU::bg_pixel_fetch(){
     bool addr_mode_8000 = tile_data_select();
     uint16_t tile_data_start_addr = addr_mode_8000 ? 0x8000 : 0x9000;
     uint16_t tile_number_base_addr = addr_mode_8000 ? tile_data_start_addr + (tile_number * 16) : tile_data_start_addr + (static_cast<int8_t>(tile_number) * 16);
-
     // fetch tile data low
     uint16_t low_tile_addr = tile_number_base_addr + 2 * ((LY + SCY) % 8);
     uint8_t low_tile_data = memory.readByte(low_tile_addr);
     // fetch tile data high
     uint8_t high_tile_data = memory.readByte(low_tile_addr + 1);
-
-    for(int i = 0; i < 8; i++){
-
+    uint8_t mixed_pixel;
+    for(int i = 7; i >= 0; i--){
+        mixed_pixel = (((high_tile_data >> i) & 1) << 1) | ((low_tile_data >> i) & 1);
+        bg_fifo.push_back(static_cast<PixelColor>(mixed_pixel));
     }
 }

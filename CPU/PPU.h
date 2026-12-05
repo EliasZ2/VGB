@@ -6,10 +6,11 @@ class PPU {
     private:
     MemMap& memory;
 
-    enum PixelColor{
+    enum PixelColor: uint8_t{
         white,
         dark_gray,
-        light_gray
+        light_gray,
+        black
     };
 
     struct Sprite{
@@ -27,8 +28,8 @@ class PPU {
     // determines scanline the ppu is currently processing
     uint8_t LY = 0;
     // pixel FIFO - background and sprite fifos
-    std::vector<uint8_t> bg_fifo[8]{};
-    std::vector<uint8_t> spr_fifo[8]{};
+    std::vector<uint8_t> bg_fifo{};
+    std::vector<uint8_t> spr_fifo{};
 
     // hardware limit -- max 10 sprites per scanline
     Sprite oam_buf[10];
