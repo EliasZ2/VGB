@@ -35,7 +35,9 @@ class PPU {
     Sprite oam_buf[10];
     int sprite_count = 0;
     // internal fetcher count
-    int current_tile_count = 0;
+    int bg_tile_count = 0;
+    int window_tile_count = 0;
+    uint16_t window_line_counter = 0;
 
     void pixel_scan();
     void begin_draw();
@@ -44,6 +46,7 @@ class PPU {
     bool window_tilemap_select();
     bool tile_data_select();
     void bg_pixel_fetch();
+    void window_pixel_fetch();
     int return_color(PixelColor color);
 
 };
