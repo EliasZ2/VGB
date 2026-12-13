@@ -6,6 +6,18 @@ class PPU {
     private:
     MemMap& memory;
 
+    enum class DrawingMode {
+        mode_0,
+        mode_1,
+        mode_2,
+        mode_3
+    };
+    DrawingMode drawing_mode;
+    void mode_0();
+    void mode_1();
+    void mode_2();
+    void mode_3();
+
     enum PixelColor: uint8_t{
         white,
         dark_gray,
@@ -22,6 +34,7 @@ class PPU {
 
     void tick_fetcher();
     FetcherState fetcher_state;
+    uint8_t fetcher_index = 0;
 
     enum class PixelSource {
         background,
@@ -58,10 +71,11 @@ class PPU {
     int window_tile_count = 0;
 
     uint16_t window_line_counter = 0;
-    uint8_t window_x_counter = 7;
+    bool window_pixel_drawn = false;
     uint8_t current_pixel_index = 0;
+    uint8_t y_condition = 0;
 
-    bool reset_flag = false;
+    uint16_t dot_count = 0;
 
     // Fetcher state functions and vars
     void fetch_tile_number();
@@ -74,16 +88,17 @@ class PPU {
     uint8_t high_tile_data;
 
     void pixel_scan();
-    void begin_draw();
     bool pixel_mode();
     bool bg_tilemap_select();
     bool window_tilemap_select();
     bool window_enable();
+    bool bg_to_win();
     bool tile_data_select();
     void sprite_fetch();
-    void bg_win_select();
     void mix_pixels();
     void push_pixel();
     int return_color(PixelColor color);
+
+    void reset_scanline();
 
 };

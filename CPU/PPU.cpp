@@ -6,6 +6,20 @@
 // 00000000 00000000 00000000 00000000
 // sprites stored in $FE00-$FE9F
 
+void PPU::reset_scanline(){
+    current_pixel_index = 0;
+    dot_count = 0;
+    pixel_source = PixelSource::background;
+    bg_fifo = {};
+    spr_fifo = {};
+    sprite_count = 0;
+    bg_tile_count = 0;
+    if (window_pixel_drawn){
+        window_line_counter++;
+    }
+    window_pixel_drawn = false;
+}
+
 bool PPU::pixel_mode(){
     // return true enables tall mode looks for bit 2
     uint8_t lcdc = memory.readByte(0xFF40);
@@ -56,6 +70,10 @@ bool PPU::window_enable(){
     }
 }
 
+bool PPU::bg_to_win(){
+    return (window_enable() && (LY >= WY) && current_pixel_index >= (WX - 7));
+}
+
 int PPU::return_color(PixelColor color){
     switch (color)
     {
@@ -98,27 +116,6 @@ void PPU::pixel_scan(){
     }
 }
 
-void PPU::tick_fetcher(){
-    switch (fetcher_state)
-    {
-        case FetcherState::get_tile:
-            /* code */
-            break;
-
-        case FetcherState::get_data_low:
-            /* code */
-            break;
-
-        case FetcherState::get_data_high:
-            /* code */
-            break;    
-
-        case FetcherState::push:
-            /* code */
-            break; 
-    }       
-}
-
 void PPU::fetch_tile_number(){
     uint16_t tilemap_start_addr;
     uint16_t tile_x;
@@ -157,6 +154,9 @@ void PPU::fetch_tile_high(){
 }
 
 void PPU::push_tile_pixels(){
+    if(!bg_fifo.empty()){
+        return;
+    }
     uint8_t mixed_pixel;
     for(int i = 7; i >= 0; i--){
         mixed_pixel = (((high_tile_data >> i) & 1) << 1) | ((low_tile_data >> i) & 1);
@@ -170,6 +170,81 @@ void PPU::push_tile_pixels(){
     }
 }
 
+void PPU::push_pixel(){
+    if(LY >= 144){
+        // reset to mode 1
+        return;
+    }
+    // initiate wrap around
+    if(current_pixel_index >= 160){
+        //Hblank reset mode ?
+        // reset_scanline();
+        return;
+    }
+
+    if (pixel_source == PixelSource::background && bg_to_win()){
+        // reset bg fifo start fetching window pixels
+        bg_fifo = {};
+        window_tile_count = 0;
+        fetcher_state = FetcherState::get_tile;
+        window_pixel_drawn = true;
+    }
+
+    if(!bg_fifo.empty()){
+        // push pixel to lcd
+        putpixel(current_pixel_index, LY, bg_fifo.front());
+        bg_fifo.pop();
+        current_pixel_index++;
+    }
+}
+
+void PPU::tick_fetcher(){
+    switch (fetcher_state)
+    {
+        case FetcherState::get_tile:
+            fetch_tile_number();
+            break;
+
+        case FetcherState::get_data_low:
+            fetch_tile_low();
+            break;
+
+        case FetcherState::get_data_high:
+            fetch_tile_high();
+            break;    
+
+        case FetcherState::push:
+            push_tile_pixels();
+            break; 
+    }       
+}
+
+// OAM scan
+void PPU::mode_2(){
+// total 80 t-cycles (80 dots)
+
+
+}
+
+// H-blank mode, padding time cycles to 456 - ppu is paused during this time
+void PPU::mode_0(){
+
+}
+
+// Fills out last 10 pseudo scan lines - 456 per line x 10
+void PPU::mode_1(){
+    
+}
+
+void PPU::mode_2(){
+    
+}
+
+// Drawing - also includes background/window fetching
+void PPU::mode_3(){
+    
+}
+
 void PPU::sprite_fetch(){
 
 }
@@ -179,9 +254,5 @@ void PPU::mix_pixels(){
 }
 
 void PPU::push_pixel(){
-
-}
-
-void PPU::bg_win_select(){
 
 }
