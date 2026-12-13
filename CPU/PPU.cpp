@@ -1,4 +1,5 @@
 #include "PPU.h"
+#include "Display.h"
 
 // Sprite takes 4 bytes
 // y-pos.   x-pos.   tile-no. spr-flag  
@@ -46,6 +47,15 @@ bool PPU::window_tilemap_select(){
     }
 }
 
+bool PPU::window_enable(){
+    uint8_t lcdc = memory.readByte(0xFF40);
+    if ((lcdc & 0x20) > 0){
+        return true;
+    } else {
+        return false;
+    }
+}
+
 int PPU::return_color(PixelColor color){
     switch (color)
     {
@@ -66,7 +76,7 @@ void PPU::pixel_scan(){
     sprite_count = 0;
 
     for(int i = 0xFE00; i <= 0xFE9C; i += 4){
-        if (sprite_count > 10){
+        if (sprite_count >= 10){
             break;
         }
 
@@ -88,60 +98,90 @@ void PPU::pixel_scan(){
     }
 }
 
-void PPU::bg_pixel_fetch(){
-    // background pixel fetcher fetches 8 pixels at a time 
-    // Step 1: fetch tile numbers
-    uint16_t bg_tilemap_strt_addr = bg_tilemap_select() ? 0x9C00 : 0x9800;
-    uint16_t bg_tilemap_end_addr = bg_tilemap_select() ? 0x9FFF : 0x9BFF;
-    // SCX/8 allows for us to fetch where the viewport starts ...
-    uint16_t x_viewport_offset = SCX/8;
-    uint16_t y_viewport_offset = 32 * (((LY + SCY) & 0xFF) / 8);
+void PPU::tick_fetcher(){
+    switch (fetcher_state)
+    {
+        case FetcherState::get_tile:
+            /* code */
+            break;
 
-    uint8_t fifo_data;
+        case FetcherState::get_data_low:
+            /* code */
+            break;
 
-    // fetch tile number
-    uint8_t tile_number = memory.readByte(bg_tilemap_strt_addr + bg_tile_count + x_viewport_offset + y_viewport_offset);
-    bool addr_mode_8000 = tile_data_select();
-    uint16_t tile_data_start_addr = addr_mode_8000 ? 0x8000 : 0x9000;
-    uint16_t tile_number_base_addr = addr_mode_8000 ? tile_data_start_addr + (tile_number * 16) : tile_data_start_addr + (static_cast<int8_t>(tile_number) * 16);
-    // fetch tile data low
-    uint16_t low_tile_addr = tile_number_base_addr + 2 * ((LY + SCY) % 8);
-    uint8_t low_tile_data = memory.readByte(low_tile_addr);
-    // fetch tile data high
-    uint8_t high_tile_data = memory.readByte(low_tile_addr + 1);
+        case FetcherState::get_data_high:
+            /* code */
+            break;    
 
-    uint8_t mixed_pixel;
-    for(int i = 7; i >= 0; i--){
-        mixed_pixel = (((high_tile_data >> i) & 1) << 1) | ((low_tile_data >> i) & 1);
-        bg_fifo.push_back(static_cast<PixelColor>(mixed_pixel));
-    }
-    
-    bg_tile_count++;
+        case FetcherState::push:
+            /* code */
+            break; 
+    }       
 }
 
-void PPU::window_pixel_fetch(){
-    // window pixel fetcher fetches 8 pixels at a time 
-    // Step 1: fetch tile numbers
-    uint16_t window_tilemap_strt_addr = window_tilemap_select() ? 0x9C00 : 0x9800;
-    uint16_t window_tilemap_end_addr = window_tilemap_select() ? 0x9FFF : 0x9BFF;
-    uint16_t y_offset = 32 * (window_line_counter/8);
+void PPU::fetch_tile_number(){
+    uint16_t tilemap_start_addr;
+    uint16_t tile_x;
+    uint16_t tile_y;
 
-    uint8_t fifo_data;
+    if(pixel_source == PixelSource::background){
+        tilemap_start_addr = bg_tilemap_select() ? 0x9C00 : 0x9800;
+        // SCX/8 allows for us to fetch where the viewport starts ...
+        tile_x = (bg_tile_count + SCX/8) & 0x1f;
+        tile_y = 32 * (((LY + SCY) & 0xFF) / 8);
+    } else {
+        // window pixel fetcher fetches 8 pixels at a time
+        tilemap_start_addr = window_tilemap_select() ? 0x9C00 : 0x9800;
+        tile_x = window_tile_count & 0x1f;
+        tile_y = 32 * (window_line_counter/8);
+    }
+    fetched_tile_number = memory.readByte(tilemap_start_addr + tile_x + tile_y);
+}
 
-    // fetch tile number
-    uint8_t tile_number = memory.readByte(window_tilemap_strt_addr + window_tile_count + y_offset);
+void PPU::fetch_tile_low(){
     bool addr_mode_8000 = tile_data_select();
     uint16_t tile_data_start_addr = addr_mode_8000 ? 0x8000 : 0x9000;
-    uint16_t tile_number_base_addr = addr_mode_8000 ? tile_data_start_addr + (tile_number * 16) : tile_data_start_addr + (static_cast<int8_t>(tile_number) * 16);
-    // fetch tile data low
-    uint16_t low_tile_addr = tile_number_base_addr + 2 * (window_line_counter % 8);
-    uint8_t low_tile_data = memory.readByte(low_tile_addr);
-    // fetch tile data high
-    uint8_t high_tile_data = memory.readByte(low_tile_addr + 1);
+    uint16_t tile_number_base_addr = addr_mode_8000 ? tile_data_start_addr + (fetched_tile_number * 16) : tile_data_start_addr + (static_cast<int8_t>(fetched_tile_number) * 16);
+
+    if(pixel_source == PixelSource::background){
+        low_tile_addr = tile_number_base_addr + 2 * ((LY + SCY) % 8);
+    } else {
+        low_tile_addr = tile_number_base_addr + 2 * (window_line_counter % 8);
+    }
+
+    low_tile_data = memory.readByte(low_tile_addr);
+}
+
+void PPU::fetch_tile_high(){
+    high_tile_data = memory.readByte(low_tile_addr + 1);
+}
+
+void PPU::push_tile_pixels(){
     uint8_t mixed_pixel;
     for(int i = 7; i >= 0; i--){
         mixed_pixel = (((high_tile_data >> i) & 1) << 1) | ((low_tile_data >> i) & 1);
-        bg_fifo.push_back(static_cast<PixelColor>(mixed_pixel));
+        bg_fifo.push(static_cast<PixelColor>(mixed_pixel));
     }
-    window_tile_count++;
+
+    if(pixel_source == PixelSource::background){
+        bg_tile_count++;
+    } else {
+        window_tile_count++;
+    }
+}
+
+void PPU::sprite_fetch(){
+
+}
+
+void PPU::mix_pixels(){
+
+}
+
+void PPU::push_pixel(){
+
+}
+
+void PPU::bg_win_select(){
+
 }

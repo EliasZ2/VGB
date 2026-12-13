@@ -1,5 +1,5 @@
 #include <cstdint>
-#include <vector>
+#include <queue>
 #include "Memory.h"
 
 class PPU {
@@ -13,12 +13,30 @@ class PPU {
         black
     };
 
+    enum class FetcherState {
+        get_tile,
+        get_data_low,
+        get_data_high,
+        push
+    };
+
+    void tick_fetcher();
+    FetcherState fetcher_state;
+
+    enum class PixelSource {
+        background,
+        window
+    };
+
+    PixelSource pixel_source = PixelSource::background;
+
     struct Sprite{
         uint8_t y_pos = 0;
         uint8_t x_pos = 0;
         uint8_t tile_number = 0;
         uint8_t spr_flags = 0;
     };
+
     // determines which section of the background is shown in the viewport
     uint8_t SCX = 0;
     uint8_t SCY = 0;
@@ -28,25 +46,44 @@ class PPU {
     // determines scanline the ppu is currently processing
     uint8_t LY = 0;
     // pixel FIFO - background and sprite fifos
-    std::vector<uint8_t> bg_fifo{};
-    std::vector<uint8_t> spr_fifo{};
+    std::queue<uint8_t> bg_fifo{};
+    std::queue<uint8_t> spr_fifo{};
 
     // hardware limit -- max 10 sprites per scanline
     Sprite oam_buf[10];
     int sprite_count = 0;
-    // internal fetcher count
+
+    // internal fetcher counts
     int bg_tile_count = 0;
     int window_tile_count = 0;
+
     uint16_t window_line_counter = 0;
+    uint8_t window_x_counter = 7;
+    uint8_t current_pixel_index = 0;
+
+    bool reset_flag = false;
+
+    // Fetcher state functions and vars
+    void fetch_tile_number();
+    void fetch_tile_low();
+    void fetch_tile_high();
+    void push_tile_pixels();
+    uint8_t fetched_tile_number;
+    uint16_t low_tile_addr;
+    uint8_t low_tile_data;
+    uint8_t high_tile_data;
 
     void pixel_scan();
     void begin_draw();
     bool pixel_mode();
     bool bg_tilemap_select();
     bool window_tilemap_select();
+    bool window_enable();
     bool tile_data_select();
-    void bg_pixel_fetch();
-    void window_pixel_fetch();
+    void sprite_fetch();
+    void bg_win_select();
+    void mix_pixels();
+    void push_pixel();
     int return_color(PixelColor color);
 
 };
