@@ -13,6 +13,7 @@ class PPU {
         mode_3
     };
     DrawingMode drawing_mode;
+    void tick();
     void mode_0();
     void mode_1();
     void mode_2();
@@ -86,6 +87,8 @@ class PPU {
     uint16_t low_tile_addr;
     uint8_t low_tile_data;
     uint8_t high_tile_data;
+    uint8_t fetcher_tick_count = 0;
+    uint8_t discard_count = 0;
 
     void pixel_scan();
     bool pixel_mode();

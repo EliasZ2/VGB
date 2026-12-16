@@ -171,14 +171,8 @@ void PPU::push_tile_pixels(){
 }
 
 void PPU::push_pixel(){
-    if(LY >= 144){
-        // reset to mode 1
-        return;
-    }
     // initiate wrap around
     if(current_pixel_index >= 160){
-        //Hblank reset mode ?
-        // reset_scanline();
         return;
     }
 
@@ -188,34 +182,56 @@ void PPU::push_pixel(){
         window_tile_count = 0;
         fetcher_state = FetcherState::get_tile;
         window_pixel_drawn = true;
+
+        return;
     }
 
-    if(!bg_fifo.empty()){
-        // push pixel to lcd
-        putpixel(current_pixel_index, LY, bg_fifo.front());
-        bg_fifo.pop();
-        current_pixel_index++;
+    if(bg_fifo.empty()){
+        return;
     }
+
+    if(discard_count > 0){
+        bg_fifo.pop();
+        discard_count--;
+        return;
+    }
+    // push pixel to lcd
+    putpixel(current_pixel_index, LY, bg_fifo.front());
+    bg_fifo.pop();
+    current_pixel_index++;
 }
 
 void PPU::tick_fetcher(){
+    // Simulated delay - each fetcher operation takes 2 dots
+    fetcher_tick_count++;
+
+    if(fetcher_tick_count < 2){
+        return;
+    }
+
+    fetcher_tick_count = 0;
+
     switch (fetcher_state)
     {
         case FetcherState::get_tile:
             fetch_tile_number();
+            fetcher_state = FetcherState::get_data_low;
             break;
 
         case FetcherState::get_data_low:
             fetch_tile_low();
+            fetcher_state = FetcherState::get_data_high;
             break;
 
         case FetcherState::get_data_high:
             fetch_tile_high();
+            fetcher_state = FetcherState::push;
             break;    
 
         case FetcherState::push:
             push_tile_pixels();
-            break; 
+            break;
+
     }       
 }
 
@@ -223,12 +239,23 @@ void PPU::tick_fetcher(){
 void PPU::mode_2(){
 // total 80 t-cycles (80 dots)
 
-
 }
 
 // H-blank mode, padding time cycles to 456 - ppu is paused during this time
 void PPU::mode_0(){
+    if(dot_count < 456){
+        return;
+    }
 
+    LY++;
+
+    reset_scanline();
+
+    if(LY >= 144){
+        drawing_mode = DrawingMode::mode_1;
+    } else {
+        drawing_mode = DrawingMode::mode_2;
+    }
 }
 
 // Fills out last 10 pseudo scan lines - 456 per line x 10
@@ -240,9 +267,28 @@ void PPU::mode_2(){
     
 }
 
-// Drawing - also includes background/window fetching
+// Drawing - also includes background/window fetching - should consume 1 dot
 void PPU::mode_3(){
-    
+    bg_fifo = {};
+
+    fetcher_state = FetcherState::get_tile;
+    tick_fetcher();
+    push_pixel();
+
+}
+
+void PPU::tick(){
+    dot_count++;
+    switch(drawing_mode){
+        case DrawingMode::mode_0:
+            mode_0();
+        case DrawingMode::mode_1:
+            mode_1();
+        case DrawingMode::mode_2:
+            mode_2();
+        case DrawingMode::mode_3:
+            mode_3();                           
+    }
 }
 
 void PPU::sprite_fetch(){
