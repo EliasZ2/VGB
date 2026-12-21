@@ -76,9 +76,10 @@ int start()
   }
 
   gFrameBuffer = new int[viewport_width * viewport_height]{};
-  gSDLWindow = SDL_CreateWindow("SDL3 window", viewport_width, viewport_height, 0);
+  gSDLWindow = SDL_CreateWindow("SDL3 window", viewport_width * 5, viewport_height * 5, 0);
   gSDLRenderer = SDL_CreateRenderer(gSDLWindow, NULL);
   SDL_SetRenderDrawColor(gSDLRenderer, 100, 149, 237, 255);
+
   gSDLTexture = SDL_CreateTexture(gSDLRenderer, SDL_PIXELFORMAT_ABGR8888, SDL_TEXTUREACCESS_STREAMING, viewport_width, viewport_height);
 
   if (!gFrameBuffer || !gSDLWindow || !gSDLRenderer || !gSDLTexture)

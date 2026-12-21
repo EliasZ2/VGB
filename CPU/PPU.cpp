@@ -7,7 +7,10 @@
 // sprites stored in $FE00-$FE9F
 
 PPU::PPU(MemMap& memory) : memory(memory), drawing_mode(DrawingMode::mode_2), fetcher_state(FetcherState::get_tile){
-
+    SCX = memory.readByte(0xFF43);
+    SCY = memory.readByte(0xFF42);
+    WX = memory.readByte(0xFF4B);
+    WY = memory.readByte(0xFF4A);
 }
 
 void PPU::reset_scanline(){
@@ -21,7 +24,6 @@ void PPU::reset_scanline(){
     if (window_pixel_drawn){
         window_line_counter++;
     }
-    window_pixel_drawn = false;
 }
 
 bool PPU::pixel_mode(){
@@ -182,6 +184,7 @@ void PPU::push_pixel(){
 
     if (pixel_source == PixelSource::background && bg_to_win()){
         // reset bg fifo start fetching window pixels
+        pixel_source = PixelSource::window;
         bg_fifo = {};
         window_tile_count = 0;
         fetcher_state = FetcherState::get_tile;
@@ -204,6 +207,7 @@ void PPU::push_pixel(){
     putpixel(current_pixel_index, LY, pixel_color);
     bg_fifo.pop();
     current_pixel_index++;
+    WX = memory.readByte(0xFF4B);
 }
 
 void PPU::tick_fetcher(){
@@ -243,6 +247,9 @@ void PPU::tick_fetcher(){
 
 // H-blank mode, padding time cycles to 456 - ppu is paused during this time
 void PPU::mode_0(){
+    
+    WY = memory.readByte(0xFF4A);
+
     if(dot_count < 456){
         return;
     }
@@ -261,6 +268,7 @@ void PPU::mode_0(){
 // Fills out last 10 pseudo scan lines - 456 per line x 10
 void PPU::mode_1(){
     present_frame();
+    window_line_counter = false;
     return;
 }
 
@@ -276,8 +284,6 @@ void PPU::mode_2(){
 
 // Drawing - also includes background/window fetching - should consume 1 dot
 void PPU::mode_3(){
-    bg_fifo = {};
-
     tick_fetcher();
     push_pixel();
 

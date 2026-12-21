@@ -6,6 +6,14 @@ class PPU {
     public:
         PPU(MemMap& memory);
         void tick();
+
+        // determines which section of the background is shown in the viewport
+        uint8_t SCX = 0;
+        uint8_t SCY = 0;
+        // determines position of window on background
+        uint8_t WX = 0;
+        uint8_t WY = 0;
+
     private:
         MemMap& memory;
 
@@ -53,12 +61,6 @@ class PPU {
             uint8_t spr_flags = 0;
         };
 
-        // determines which section of the background is shown in the viewport
-        uint8_t SCX = 0;
-        uint8_t SCY = 0;
-        // determines position of window on background
-        uint8_t WX = 0;
-        uint8_t WY = 0;
         // determines scanline the ppu is currently processing
         uint8_t LY = 0;
         // pixel FIFO - background and sprite fifos
