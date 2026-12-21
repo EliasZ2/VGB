@@ -823,7 +823,8 @@ CMakeFiles/VGB.dir/main.cpp.o: /Users/eliaszayat/Documents/AppDev/VGB/main.cpp \
   /Users/eliaszayat/Documents/AppDev/VGB/CPU/CPU.h \
   /Users/eliaszayat/Documents/AppDev/VGB/CPU/Definitions.h \
   /Users/eliaszayat/Documents/AppDev/VGB/CPU/Display.h \
-  /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h \
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/PPU.h
 
 
 /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h:
@@ -2307,6 +2308,8 @@ CMakeFiles/VGB.dir/main.cpp.o: /Users/eliaszayat/Documents/AppDev/VGB/main.cpp \
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/c++/v1/__algorithm/any_of.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/sys/_types/_mode_t.h:
+
+/Users/eliaszayat/Documents/AppDev/VGB/CPU/PPU.h:
 
 /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/_mb_cur_max.h:
 

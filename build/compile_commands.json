@@ -25,6 +25,12 @@
 },
 {
   "directory": "/Users/eliaszayat/Documents/AppDev/VGB/build",
+  "command": "/usr/bin/clang++  -I/Users/eliaszayat/Documents/AppDev/VGB/CPU -I/Users/eliaszayat/Documents/AppDev/VGB/build/vendored/SDL/include-revision -I/Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/include -g -arch arm64 -o CMakeFiles/MyLibrary.dir/CPU/PPU.cpp.o -c /Users/eliaszayat/Documents/AppDev/VGB/CPU/PPU.cpp",
+  "file": "/Users/eliaszayat/Documents/AppDev/VGB/CPU/PPU.cpp",
+  "output": "CMakeFiles/MyLibrary.dir/CPU/PPU.cpp.o"
+},
+{
+  "directory": "/Users/eliaszayat/Documents/AppDev/VGB/build",
   "command": "/usr/bin/clang++  -I/Users/eliaszayat/Documents/AppDev/VGB/CPU -g -arch arm64 -o CMakeFiles/VGB.dir/main.cpp.o -c /Users/eliaszayat/Documents/AppDev/VGB/main.cpp",
   "file": "/Users/eliaszayat/Documents/AppDev/VGB/main.cpp",
   "output": "CMakeFiles/VGB.dir/main.cpp.o"

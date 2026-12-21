@@ -1,7 +1,7 @@
 #include <cstdint>
-#include <Definitions.h>
-#include <Memory.h>
-
+#include "Definitions.h"
+#include "Memory.h"
+#include "PPU.h"
 
 class CPU {
     public:

@@ -820,4 +820,5 @@ CMakeFiles/MyLibrary.dir/CPU/CPU.cpp.o: \
   /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/include/unistd.h \
   /Users/eliaszayat/Documents/AppDev/VGB/CPU/CPU.h \
   /Users/eliaszayat/Documents/AppDev/VGB/CPU/Definitions.h \
-  /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h \
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/PPU.h

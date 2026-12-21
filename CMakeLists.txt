@@ -14,6 +14,7 @@ add_library(MyLibrary
     CPU/Definitions.cpp
     CPU/Memory.cpp
     CPU/Display.cpp
+    CPU/PPU.cpp
 )
 
 target_sources(MyLibrary
@@ -27,6 +28,7 @@ target_sources(MyLibrary
       CPU/Memory.h
       CPU/CPU.h
       CPU/Display.h
+      CPU/PPU.h
 )
 
 target_link_libraries(MyLibrary

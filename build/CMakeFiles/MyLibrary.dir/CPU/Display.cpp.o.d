@@ -313,4 +313,5 @@ CMakeFiles/MyLibrary.dir/CPU/Display.cpp.o: \
   /Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/include/SDL3/SDL_tray.h \
   /Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/include/SDL3/SDL_version.h \
   /Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/include/SDL3/SDL_oldnames.h \
-  /Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/include/SDL3/SDL_main.h
+  /Users/eliaszayat/Documents/AppDev/VGB/vendored/SDL/include/SDL3/SDL_main.h \
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/Display.h

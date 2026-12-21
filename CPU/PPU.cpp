@@ -6,6 +6,10 @@
 // 00000000 00000000 00000000 00000000
 // sprites stored in $FE00-$FE9F
 
+PPU::PPU(MemMap& memory) : memory(memory), drawing_mode(DrawingMode::mode_2), fetcher_state(FetcherState::get_tile){
+
+}
+
 void PPU::reset_scanline(){
     current_pixel_index = 0;
     dot_count = 0;
@@ -160,7 +164,7 @@ void PPU::push_tile_pixels(){
     uint8_t mixed_pixel;
     for(int i = 7; i >= 0; i--){
         mixed_pixel = (((high_tile_data >> i) & 1) << 1) | ((low_tile_data >> i) & 1);
-        bg_fifo.push(static_cast<PixelColor>(mixed_pixel));
+        bg_fifo.push(mixed_pixel);
     }
 
     if(pixel_source == PixelSource::background){
@@ -195,8 +199,9 @@ void PPU::push_pixel(){
         discard_count--;
         return;
     }
+    uint32_t pixel_color = return_color(static_cast<PixelColor>(bg_fifo.front()));
     // push pixel to lcd
-    putpixel(current_pixel_index, LY, bg_fifo.front());
+    putpixel(current_pixel_index, LY, pixel_color);
     bg_fifo.pop();
     current_pixel_index++;
 }
@@ -230,15 +235,10 @@ void PPU::tick_fetcher(){
 
         case FetcherState::push:
             push_tile_pixels();
+            fetcher_state = FetcherState::get_tile;
             break;
 
     }       
-}
-
-// OAM scan
-void PPU::mode_2(){
-// total 80 t-cycles (80 dots)
-
 }
 
 // H-blank mode, padding time cycles to 456 - ppu is paused during this time
@@ -260,20 +260,30 @@ void PPU::mode_0(){
 
 // Fills out last 10 pseudo scan lines - 456 per line x 10
 void PPU::mode_1(){
-    
+    present_frame();
+    return;
 }
 
 void PPU::mode_2(){
-    
+    // sprite search
+    if(dot_count < 80){
+        return;
+    }
+
+    drawing_mode = DrawingMode::mode_3;
+    fetcher_state = FetcherState::get_tile;
 }
 
 // Drawing - also includes background/window fetching - should consume 1 dot
 void PPU::mode_3(){
     bg_fifo = {};
 
-    fetcher_state = FetcherState::get_tile;
     tick_fetcher();
     push_pixel();
+
+    if (current_pixel_index >= 160){
+        drawing_mode = DrawingMode::mode_0;
+    }
 
 }
 
@@ -282,12 +292,16 @@ void PPU::tick(){
     switch(drawing_mode){
         case DrawingMode::mode_0:
             mode_0();
+            break;
         case DrawingMode::mode_1:
             mode_1();
+            break;
         case DrawingMode::mode_2:
             mode_2();
+            break;
         case DrawingMode::mode_3:
             mode_3();                           
+            break;
     }
 }
 
@@ -296,9 +310,5 @@ void PPU::sprite_fetch(){
 }
 
 void PPU::mix_pixels(){
-
-}
-
-void PPU::push_pixel(){
 
 }

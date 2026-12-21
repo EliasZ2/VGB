@@ -821,4 +821,5 @@ CMakeFiles/VGB.dir/main.cpp.o: \
   /Users/eliaszayat/Documents/AppDev/VGB/CPU/CPU.h \
   /Users/eliaszayat/Documents/AppDev/VGB/CPU/Definitions.h \
   /Users/eliaszayat/Documents/AppDev/VGB/CPU/Memory.h \
+  /Users/eliaszayat/Documents/AppDev/VGB/CPU/PPU.h \
   /Users/eliaszayat/Documents/AppDev/VGB/CPU/Display.h

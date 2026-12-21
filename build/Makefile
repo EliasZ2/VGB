@@ -395,6 +395,30 @@ CPU/Memory.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyLibrary.dir/build.make CMakeFiles/MyLibrary.dir/CPU/Memory.cpp.s
 .PHONY : CPU/Memory.cpp.s
 
+CPU/PPU.o: CPU/PPU.cpp.o
+.PHONY : CPU/PPU.o
+
+# target to build an object file
+CPU/PPU.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyLibrary.dir/build.make CMakeFiles/MyLibrary.dir/CPU/PPU.cpp.o
+.PHONY : CPU/PPU.cpp.o
+
+CPU/PPU.i: CPU/PPU.cpp.i
+.PHONY : CPU/PPU.i
+
+# target to preprocess a source file
+CPU/PPU.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyLibrary.dir/build.make CMakeFiles/MyLibrary.dir/CPU/PPU.cpp.i
+.PHONY : CPU/PPU.cpp.i
+
+CPU/PPU.s: CPU/PPU.cpp.s
+.PHONY : CPU/PPU.s
+
+# target to generate assembly for a file
+CPU/PPU.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyLibrary.dir/build.make CMakeFiles/MyLibrary.dir/CPU/PPU.cpp.s
+.PHONY : CPU/PPU.cpp.s
+
 main.o: main.cpp.o
 .PHONY : main.o
 
@@ -454,6 +478,9 @@ help:
 	@echo "... CPU/Memory.o"
 	@echo "... CPU/Memory.i"
 	@echo "... CPU/Memory.s"
+	@echo "... CPU/PPU.o"
+	@echo "... CPU/PPU.i"
+	@echo "... CPU/PPU.s"
 	@echo "... main.o"
 	@echo "... main.i"
 	@echo "... main.s"
