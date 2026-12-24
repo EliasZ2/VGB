@@ -45,7 +45,6 @@ class PPU {
 
         void tick_fetcher();
         FetcherState fetcher_state;
-        uint8_t fetcher_index = 0;
 
         enum class PixelSource {
             background,
@@ -78,10 +77,8 @@ class PPU {
         uint16_t window_line_counter = 0;
         bool window_pixel_drawn = false;
         uint8_t current_pixel_index = 0;
-        uint8_t y_condition = 0;
 
         uint16_t dot_count = 0;
-
         // Fetcher state functions and vars
         void fetch_tile_number();
         void fetch_tile_low();
@@ -107,4 +104,5 @@ class PPU {
         int return_color(PixelColor color);
 
         void reset_scanline();
+        void reset_frame();
 };

@@ -26,6 +26,24 @@ void PPU::reset_scanline(){
     }
 }
 
+// resets only internal PPU vars
+void PPU::reset_frame(){
+    current_pixel_index = 0;
+    dot_count = 0;
+    pixel_source = PixelSource::background;
+    drawing_mode = DrawingMode::mode_2;
+    bg_fifo = {};
+    spr_fifo = {};
+    sprite_count = 0;
+    bg_tile_count = 0;
+    window_tile_count = 0;
+    window_line_counter = 0;
+    window_pixel_drawn = false;
+    LY = 0;
+    fetcher_tick_count = 0;
+    discard_count = 0;
+}
+
 bool PPU::pixel_mode(){
     // return true enables tall mode looks for bit 2
     uint8_t lcdc = memory.readByte(0xFF40);
@@ -247,7 +265,7 @@ void PPU::tick_fetcher(){
 
 // H-blank mode, padding time cycles to 456 - ppu is paused during this time
 void PPU::mode_0(){
-    
+
     WY = memory.readByte(0xFF4A);
 
     if(dot_count < 456){
@@ -258,7 +276,8 @@ void PPU::mode_0(){
 
     reset_scanline();
 
-    if(LY >= 144){
+    if(LY == 143){
+        present_frame();
         drawing_mode = DrawingMode::mode_1;
     } else {
         drawing_mode = DrawingMode::mode_2;
@@ -267,9 +286,16 @@ void PPU::mode_0(){
 
 // Fills out last 10 pseudo scan lines - 456 per line x 10
 void PPU::mode_1(){
-    present_frame();
-    window_line_counter = false;
-    return;
+    if (dot_count < 456){
+        return;
+    }
+    LY++;
+    dot_count = 0;
+
+    if(LY >= 154){
+        reset_frame();
+        return;
+    }
 }
 
 void PPU::mode_2(){
@@ -290,7 +316,6 @@ void PPU::mode_3(){
     if (current_pixel_index >= 160){
         drawing_mode = DrawingMode::mode_0;
     }
-
 }
 
 void PPU::tick(){
